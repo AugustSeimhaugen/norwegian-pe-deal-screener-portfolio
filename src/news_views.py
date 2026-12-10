@@ -126,14 +126,18 @@ def render_company_news(company) -> None:
         request = _controls(company, provider)
         now = datetime.now(timezone.utc)
         result = store.latest(provider.provider_id, request, now=now) if rights.disk_cache else None
+        refresh_available = result is not None
         search = st.button("Search news", key=f"news_search_{request.company.org_number}")
         refresh = st.button("Refresh news (one new request)", key=f"news_refresh_{request.company.org_number}",
-                            disabled=result is None)
+                            disabled=not refresh_available)
         failed = False
         if search or refresh:
             try:
                 with st.spinner("Searching article metadata…"):
                     result = search_news(provider, store, request, now=now, refresh=refresh)
+                if search and result.run_id and not refresh_available:
+                    # Draw Refresh again with the newly persisted search available.
+                    st.rerun()
             except NewsError as error:
                 failed = True
                 st.error(str(error))

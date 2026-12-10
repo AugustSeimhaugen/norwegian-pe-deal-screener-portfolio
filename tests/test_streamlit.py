@@ -80,3 +80,37 @@ def test_streamlit_profiles_and_shortlist_use_only_isolated_database(tmp_path):
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "PASS:" in result.stdout
+
+
+def test_screener_accepts_single_registration_year_and_unknown_dates(tmp_path):
+    from src.database import COMPANY_COLUMNS, replace_companies
+    from streamlit.testing.v1 import AppTest
+
+    path = tmp_path / "single-year.sqlite3"
+    stamp = "2026-12-10T00:00:00+00:00"
+    rows = []
+    for org, year in (("123456789", "2020-01-01"), ("987654321", None)):
+        row = dict.fromkeys(COMPANY_COLUMNS)
+        row.update(org_number=org, name=f"Example {org} AS", registered_date=year,
+                   last_updated_at=stamp, is_bankrupt=0, is_under_liquidation=0,
+                   is_under_forced_liquidation=0)
+        rows.append(row)
+    replace_companies([pd.DataFrame(rows)], stamp, path)
+    page = AppTest.from_string(
+        f"""
+import app
+from src.database import count_companies, get_filter_options, search_companies
+from unittest.mock import patch
+def result_page(filters, sort_order, page_size, offset, version):
+    return search_companies(filters, limit=page_size, sort=sort_order, offset=offset, db_path={str(path)!r})
+with (
+    patch.object(app, "cached_filter_options", lambda version: get_filter_options(db_path={str(path)!r})),
+    patch.object(app, "cached_result_count", lambda filters, version: count_companies(filters, db_path={str(path)!r})),
+    patch.object(app, "cached_result_page", result_page),
+):
+    app.render_search({stamp!r})
+"""
+    ).run()
+    assert not page.exception
+    assert not any(slider.label == "Registration year" for slider in page.slider)
+    assert next(metric for metric in page.metric if metric.label == "Matching companies").value == "2"

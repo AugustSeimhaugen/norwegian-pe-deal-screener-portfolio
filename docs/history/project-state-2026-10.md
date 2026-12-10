@@ -1,12 +1,17 @@
 # Project state
 
+> Historical October 2026 development snapshot. References to uncommitted work
+> describe that point in development. The portfolio snapshot includes Phase 3D.
+> See the [README](../../README.md) and [evaluation summary](../evaluation.md)
+> for the current public description.
+
 Snapshot: 2026-10-03. Repository baseline: `main` at
 `fb7340ddbfcbe50294a5c949d4af7e79a470c521` (`feat(evidence): add Phase 3C sourcing package`).
 
 This document summarizes repository evidence, not a new scope approval or release
-certification. Sources: [PROJECT_SPEC.md](PROJECT_SPEC.md), [README.md](README.md),
-[REVIEW.md](REVIEW.md), Git history/status, current application modules and tests,
-and the [reviewer instructions](.agents/agents/pe-code-reviewer/agent.md).
+certification. Sources: [PROJECT_SPEC.md](../../PROJECT_SPEC.md), [README.md](../../README.md),
+[REVIEW.md](../../REVIEW.md), Git history/status, current application modules and tests,
+and the [reviewer instructions](../../.agents/agents/pe-code-reviewer/agent.md).
 The specification is the original product baseline; the README, implementation,
 and accepted reviews describe subsequent increments and more specific policies.
 
@@ -46,9 +51,9 @@ coverage, statistical calibration, live-provider validation or production readin
 
 ## Latest accepted milestone
 
-[REVIEW.md](REVIEW.md), dated 2026-09-29, records **ACCEPTED** for the Phase 3C
+`REVIEW.md` as it stood on 2026-09-29 recorded **ACCEPTED** for the Phase 3C
 sourcing evidence package against
-[plans/phase_3c_evidence_package.md](plans/phase_3c_evidence_package.md), with no
+[plans/phase_3c_evidence_package.md](../../plans/phase_3c_evidence_package.md), with no
 defect findings. Its target was uncommitted changes relative to `7a7af30`; those
 changes, subsequent review fixes and the review are included in `fb7340d`. The
 review is not explicitly a fresh review of that final commit.
@@ -181,7 +186,7 @@ explicit. The specification says to deliver the smallest working version and
 iterate; commit history shows feature increments followed by review/fix work.
 
 The configured independent reviewer at
-[.agents/agents/pe-code-reviewer/agent.md](.agents/agents/pe-code-reviewer/agent.md)
+[.agents/agents/pe-code-reviewer/agent.md](../../.agents/agents/pe-code-reviewer/agent.md)
 requires the following when a review is requested:
 
 1. Record the exact target: use an explicitly requested commit/range/diff;
@@ -209,7 +214,7 @@ approval or deployment process beyond the documented review workflow.
 
 **Phase 3D: evidence-grounded LLM sourcing memo — v4 implemented and evaluated.**
 The authoritative contract is
-[plans/phase_3d_llm_sourcing_memo.md](plans/phase_3d_llm_sourcing_memo.md)
+[plans/phase_3d_llm_sourcing_memo.md](../../plans/phase_3d_llm_sourcing_memo.md)
 (originally recorded 2026-10-03; final v4 selection revision 2026-10-06). It produces a short, English-only draft memo from one
 frozen Phase 3C package through an allowlisted fact catalogue; Python owns facts,
 numbers, citations, categorical coverage/status implications, and canonical
@@ -240,14 +245,14 @@ Recorded implementation decisions and completed evaluation:
 - The authorized v4 live evaluation completed successfully using `gpt-6-luna`:
   10 development cases, 3 observed regressions, and 5 held-out cases produced
   18 valid drafts, with zero failures or abstentions. See
-  [the v4 evaluation record](evaluation/phase_3d_gpt6_luna_v4.json).
+  [the v4 evaluation record](../../evaluation/phase_3d_gpt6_luna_v4.json).
 - Human held-out usefulness scoring completed against both the Phase 3C brief and
   v4 fixed-order baseline. Brief / Fixed / Luna scores were **13: 4/4/5,
   15: 4/4/5, 16: 4/4/4, 17: 4/4/5, 18: 4/4/5**. All five Luna outputs scored
   at least 4/5; four scored above both baselines. No material omissions were found,
   question relevance was strong, and expected editing effort was low. Redundancy
   was most noticeable in 16 and 17. See
-  [the human evaluation record](evaluation/phase_3d_gpt6_luna_v4_human_review.json).
+  [the human evaluation record](../../evaluation/phase_3d_gpt6_luna_v4_human_review.json).
 - Two additional passes on sensitive cases **03, 06, 08, 14, 15** completed:
   10/10 valid drafts, zero failures or abstentions, and no material grounding or
   selection issue found. Selections and ordering were identical across all three
@@ -255,7 +260,7 @@ Recorded implementation decisions and completed evaluation:
   retaining the operating-loss/distress signal and corresponding question;
   mandatory disclosures remained intact. These repeats satisfied the stated
   stability criteria; exact ordering was not required. See
-  [the sensitive-repeat record](evaluation/phase_3d_gpt6_luna_v4_sensitive_repeats.json).
+  [the sensitive-repeat record](../../evaluation/phase_3d_gpt6_luna_v4_sensitive_repeats.json).
 - **Acceptance criterion 6 is satisfied:** all 28 final-v4 generations were valid
   drafts with zero material unsupported claims or misleading questions across the
   reviewed original and repeat runs. **Acceptance criterion 8 is satisfied:**
@@ -284,7 +289,7 @@ Recorded remaining work and decisions:
   approval cannot unlock it.
 - **Phase 3D review closure:** live evaluation, accepted model/pricing selection,
   human usefulness scoring and sensitive repeats are complete. The 2026-10-06
-  [review](REVIEW.md) requested only state/README corrections; this update resolves
+  [review](../../REVIEW.md) requested only state/README corrections; this update resolves
   those documentation findings without rewriting the review verdict or committing
   the milestone.
 - **Financial calibration:** provisional caps/anchors need future calibration;

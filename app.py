@@ -741,7 +741,7 @@ def render_search(last_imported_at: str | None) -> None:
         )
 
         minimum_year, maximum_year = options["year_bounds"]
-        if minimum_year is not None and maximum_year is not None:
+        if minimum_year is not None and maximum_year is not None and minimum_year < maximum_year:
             st.slider(
                 "Registration year",
                 min_value=int(minimum_year),

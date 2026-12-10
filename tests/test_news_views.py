@@ -80,13 +80,17 @@ def test_ambiguous_results_remain_candidates_and_no_result_claims(monkeypatch, t
     article = client.search.return_value.articles[0]
     client.search.return_value = SearchResponse((replace(article, description="Unclear identity"),), 1)
     page.run()
+    assert page.button(key="news_refresh_123456789").disabled
     click(page, "Search news")
     assert not page.exception
     assert any("none are currently supported" in item.value for item in page.info)
     assert any("Needs checking" in item.label for item in page.expander)
+    assert not page.button(key="news_refresh_123456789").disabled
+    client.search.assert_called_once()
     client.search.return_value = SearchResponse((), 0)
     click(page, "Refresh news (one new request)")
     assert any("does not establish" in item.value for item in page.info)
+    assert client.search.call_count == 2
 
 
 def test_disabled_page_never_calls_a_provider(monkeypatch, tmp_path):

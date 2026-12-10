@@ -1,5 +1,9 @@
 # Code Review
 
+This is a historical review of the October 2026 development checkout. Its
+verdict and test results apply to the target below. See the [portfolio README](README.md)
+and [evaluation summary](docs/evaluation.md) for the current descriptions.
+
 - **Reviewed target:** Uncommitted changes relative to HEAD `a14ac65780d6b67bcfa91e01f603c46797a76081`, including tracked modifications (`.gitignore`, `PROJECT_STATE.md`, `README.md`, `plans/phase_3d_llm_sourcing_memo.md`, `requirements.txt`, `src/evidence_package_views.py`) and untracked files (`src/memo_*.py`, `tests/test_memo.py`, `tests/memo_evaluation_cases.py`, `evaluation/phase_3d_gpt6_luna_*.json`, `tests/fixtures/memo_evaluation_manifest_v*.json`, and `tests/fixtures/memo_evaluation_v*/*`).
 - **Review date:** 2026-10-06
 - **Scope:** Final independent review of Phase 3D evidence-grounded sourcing memo implementation and evaluation evidence against `plans/phase_3d_llm_sourcing_memo.md`.
