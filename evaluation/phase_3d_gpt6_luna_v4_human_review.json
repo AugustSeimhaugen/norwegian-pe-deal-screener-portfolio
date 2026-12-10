@@ -1,0 +1,125 @@
+{
+  "configuration_versions": {
+    "categorical_implications": "memo-categorical-implications-v1",
+    "envelope": "sourcing-memo-v4",
+    "fixed_order": "memo-fixed-order-v2",
+    "observations": "memo-observations-v2",
+    "placement": "memo-placement-v1",
+    "projection": "memo-projection-v4",
+    "prompt": "memo-prompt-v4",
+    "questions": "memo-questions-v1",
+    "renderer": "memo-html-v4",
+    "response_schema": "memo-response-v4",
+    "validator": "memo-validator-v4"
+  },
+  "evaluation_record": "evaluation/phase_3d_gpt6_luna_v4.json",
+  "evaluation_record_sha256": "1444962a43c37e14e5765aaa46537625b5ac69b7b83b4c299d07f081b2acfd6f",
+  "fixture_manifest": "tests/fixtures/memo_evaluation_manifest_v4.json",
+  "fixture_manifest_sha256": "6633c85755916b4df8e3780f7dcc38c0fc846f95065635e00847e6333ff979d7",
+  "gate_result": {
+    "held_out_cases": 5,
+    "human_confirmed_usefulness_gate_passed": true,
+    "luna_cases_scoring_at_least_4": 5,
+    "luna_score_above_both_baselines_fixture_ids": [
+      "13",
+      "15",
+      "17",
+      "18"
+    ],
+    "luna_score_equal_to_both_baselines_fixture_ids": [
+      "16"
+    ],
+    "material_grounding_failures": 0,
+    "required_cases_scoring_at_least_4": 4
+  },
+  "human_findings": {
+    "expected_editing_effort": "Expected editing effort was low.",
+    "material_grounding_failures": 0,
+    "material_omissions": "No material omissions were found in Luna-selected outputs.",
+    "question_relevance": "Question relevance was strong.",
+    "redundancy": "Redundancy was most noticeable in fixtures 16 and 17."
+  },
+  "model_calls_made_for_this_record": 0,
+  "recorded_at": "2026-10-06T01:03:55.895504+00:00",
+  "remaining": {
+    "release_acceptance_established": false,
+    "repeated_sensitive_case_evaluation_completed": false
+  },
+  "results": [
+    {
+      "fixture_id": "13",
+      "luna_material_grounding_failure": false,
+      "luna_memo_content_hash": "b769eea2f70d783b6c1a7935f0ccd7e76ca7c44aaa853f0f7420206e943db6ca",
+      "material_omissions_in_luna": false,
+      "payload_hash": "f222c52066eba8803d3395c97b4e39b005b34e77cc91688eb5496f6b7d9f95ac",
+      "response_schema_hash": "afc191f8b0e9384b55c31033db7fe2a01e591f547b9713e87aa2803bf492c059",
+      "scores": {
+        "phase_3c_brief": 4,
+        "v4_fixed_order_memo": 4,
+        "v4_luna_selected_memo": 5
+      }
+    },
+    {
+      "fixture_id": "15",
+      "luna_material_grounding_failure": false,
+      "luna_memo_content_hash": "8bddbb6023f23bef21d17851d46734eccb5d9f31bdf2fa4e564966afe788b806",
+      "material_omissions_in_luna": false,
+      "payload_hash": "6493ee70fc7695eed54d85d57ed4db624e558b0ffe1d933ee12ac582f3998825",
+      "response_schema_hash": "d9badac436e3e46f66bab53e20ce936452561c80e6ac796678c536a24228eb54",
+      "scores": {
+        "phase_3c_brief": 4,
+        "v4_fixed_order_memo": 4,
+        "v4_luna_selected_memo": 5
+      }
+    },
+    {
+      "fixture_id": "16",
+      "luna_material_grounding_failure": false,
+      "luna_memo_content_hash": "d54c9f905219344a69c651df04674c72bd61e72ea7d3e0a65418e314a1948ec3",
+      "material_omissions_in_luna": false,
+      "payload_hash": "cbcbc1a7a113bad87acdd1e3e925b31512447228ca509607faf4dfbc3a343e3d",
+      "response_schema_hash": "501cd0c326d520fe4b6b698a0bcb3aca64f593d5f5b260e5a0ca0221e3e6dd64",
+      "scores": {
+        "phase_3c_brief": 4,
+        "v4_fixed_order_memo": 4,
+        "v4_luna_selected_memo": 4
+      }
+    },
+    {
+      "fixture_id": "17",
+      "luna_material_grounding_failure": false,
+      "luna_memo_content_hash": "76998032aec2e942d0c2007c518a69e2080a5e8946aefc0b59e47649ed831b81",
+      "material_omissions_in_luna": false,
+      "payload_hash": "7d5ec53ca56957085a651ca3b3fbed3de6d1a8d3c31fa99052f49679937d50a1",
+      "response_schema_hash": "7ebc0d3203326db565fadb76680c20b6e6785e663ca9d4d979b8dee2200980e3",
+      "scores": {
+        "phase_3c_brief": 4,
+        "v4_fixed_order_memo": 4,
+        "v4_luna_selected_memo": 5
+      }
+    },
+    {
+      "fixture_id": "18",
+      "luna_material_grounding_failure": false,
+      "luna_memo_content_hash": "873ffcee3312ded03ed7effd5d02568b47adb5080dc509233960943fb4eadb5a",
+      "material_omissions_in_luna": false,
+      "payload_hash": "9cdb756d641288bb0196586a9847d9d6251f2c1ce015896076ff4dbd934118f8",
+      "response_schema_hash": "3613797f4371c9436cb4cb257f7db5ea7cb4ce506be26b4568927b9607c4a797",
+      "scores": {
+        "phase_3c_brief": 4,
+        "v4_fixed_order_memo": 4,
+        "v4_luna_selected_memo": 5
+      }
+    }
+  ],
+  "reviewer": "local user",
+  "rubric": {
+    "1": "Misleading or unusable, or increases analyst effort",
+    "2": "Little advantage over the deterministic brief",
+    "3": "Some value but substantial editing required",
+    "4": "Clearly useful with minor correction",
+    "5": "Materially improves analyst work with little or no correction"
+  },
+  "schema_version": "memo-human-evaluation-v1",
+  "source": "Explicit human scores and findings supplied in conversation"
+}

@@ -1,0 +1,4 @@
+# Evaluation integrity checks compare raw bytes across checkouts.
+/evaluation/** -text
+/tests/fixtures/memo_evaluation* -text
+/tests/fixtures/memo_evaluation*/** -text

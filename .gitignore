@@ -1,0 +1,39 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local data can be large and is reproducible from Brreg.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Disposable provider-restricted news cache: never commit, back up, or sync.
+data/news_cache/
+
+# Streamlit local settings and editor files.
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.cptr/
+.gh-config/
+
+# Local database copies, logs, and coverage output.
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+.coverage
+.coverage.*
+htmlcov/

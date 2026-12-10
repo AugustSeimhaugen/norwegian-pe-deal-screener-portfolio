@@ -1,0 +1,694 @@
+{
+  "builder_identity": "registry-distress-positive-financials",
+  "categorical_implication_policy_hash": "6096dd502153a931171626dc0a11bca5ed7ff20980a4490aba774c50dc361c3e",
+  "categorical_implications": [
+    {
+      "basis_fact_ids": [
+        "F008"
+      ],
+      "implication_id": "known_currency",
+      "source_refs": [
+        "/financial_records/selskap-20251231-20250101/currency"
+      ],
+      "statement": "Reported amounts retain the recorded NOK currency."
+    },
+    {
+      "basis_fact_ids": [
+        "F007"
+      ],
+      "implication_id": "current_period",
+      "source_refs": [
+        "/selection/financial_coverage/historical"
+      ],
+      "statement": "Financial findings concern the current accounting period under the recorded age policy."
+    },
+    {
+      "basis_fact_ids": [
+        "F014",
+        "F015"
+      ],
+      "implication_id": "partial_assessment",
+      "source_refs": [
+        "/assessments/financial"
+      ],
+      "statement": "No full financial score is available; the observed subtotal retains its recorded denominator."
+    },
+    {
+      "basis_fact_ids": [
+        "F006"
+      ],
+      "implication_id": "selected_scope",
+      "source_refs": [
+        "/selection/resolved_scope",
+        "/selection/selected_period_identity"
+      ],
+      "statement": "Financial findings concern the selected standalone scope only."
+    }
+  ],
+  "eligible_observation_set_hash": "b8e46fac6855d8e8d0b1d529a632539f9eac5f5042458e6bbc02ca6d6b2144a5",
+  "eligible_observations": [
+    {
+      "canonical_section": "executive",
+      "context": {},
+      "fact_ids": [
+        "F005"
+      ],
+      "interpretation": "Treat the registry result as a separate screening heuristic, not a financial assessment.",
+      "observation_id": "O001-989a166f8619",
+      "required_disclosure_ids": [],
+      "rule_id": "registry_screening",
+      "source_refs": [
+        "/assessments/registry/total_score",
+        "/assessments/registry/uncapped_score",
+        "/assessments/registry/score_cap"
+      ],
+      "statement": "The registry screening heuristic is 20/100 (uncapped 60/100; capped at 20)."
+    },
+    {
+      "canonical_section": "executive",
+      "context": {},
+      "fact_ids": [
+        "F004"
+      ],
+      "interpretation": "Resolve the active registry distress status before relying on other screening signals.",
+      "observation_id": "O002-baaaffdcb313",
+      "required_disclosure_ids": [],
+      "rule_id": "registry_distress",
+      "source_refs": [
+        "/company/registry_fields/is_vat_registered",
+        "/company/registry_fields/is_bankrupt",
+        "/company/registry_fields/is_under_liquidation",
+        "/company/registry_fields/is_under_forced_liquidation"
+      ],
+      "statement": "Registry signals: VAT registered yes; bankrupt yes; under liquidation no; under forced liquidation no."
+    },
+    {
+      "canonical_section": "financial",
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_ids": [
+        "F009"
+      ],
+      "interpretation": "Review the reported operating margin and whether it is sustainable.",
+      "observation_id": "O003-a111f17a684d",
+      "required_disclosure_ids": [],
+      "rule_id": "metric.ebit_margin",
+      "source_refs": [
+        "/metrics/0"
+      ],
+      "statement": "The selected period has EBIT margin of 8.0%."
+    },
+    {
+      "canonical_section": "financial",
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_ids": [
+        "F010"
+      ],
+      "interpretation": "Review the relationship between reported net result and revenue.",
+      "observation_id": "O004-99c93be0f30f",
+      "required_disclosure_ids": [],
+      "rule_id": "metric.net_margin",
+      "source_refs": [
+        "/metrics/1"
+      ],
+      "statement": "The selected period has net margin of 5.0%."
+    },
+    {
+      "canonical_section": "financial",
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_ids": [
+        "F011"
+      ],
+      "interpretation": "Review the reported equity cushion in the selected scope.",
+      "observation_id": "O005-482ab4279672",
+      "required_disclosure_ids": [],
+      "rule_id": "metric.equity_ratio",
+      "source_refs": [
+        "/metrics/2"
+      ],
+      "statement": "The selected period has equity ratio of 30.0%."
+    },
+    {
+      "canonical_section": "financial",
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_ids": [
+        "F012"
+      ],
+      "interpretation": "Review the reported debt relative to positive equity.",
+      "observation_id": "O006-336d60b1d65a",
+      "required_disclosure_ids": [],
+      "rule_id": "metric.debt_equity",
+      "source_refs": [
+        "/metrics/3"
+      ],
+      "statement": "The selected period has debt/equity of 2.33x."
+    },
+    {
+      "canonical_section": "financial",
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_ids": [
+        "F013"
+      ],
+      "interpretation": "The available evidence does not support a comparable year-on-year revenue-growth assessment.",
+      "observation_id": "O007-2997cf1b0f86",
+      "required_disclosure_ids": [],
+      "rule_id": "growth_unavailable",
+      "source_refs": [
+        "/metrics/4"
+      ],
+      "statement": "The selected period has revenue YoY growth of unknown (Prior comparable full year is not cached.)."
+    },
+    {
+      "canonical_section": "financial",
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_ids": [
+        "F014"
+      ],
+      "interpretation": "The recorded subtotal is not a full financial score.",
+      "observation_id": "O008-f5b4ae2ade74",
+      "required_disclosure_ids": [
+        "partial_assessment"
+      ],
+      "rule_id": "partial_assessment",
+      "source_refs": [
+        "/assessments/financial"
+      ],
+      "statement": "The financial assessment has an observed subtotal of 55.5 out of 80 available points; it is not a full score."
+    }
+  ],
+  "eligible_question_set_hash": "91781d9fcb506f838d139e40f1211ba1046193834278121c90b577e4eb1c9587",
+  "eligible_questions": [
+    {
+      "basis_fact_ids": [
+        "F013"
+      ],
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "question": "Obtain a comparable prior full-year record to assess revenue growth.",
+      "question_id": "Q001-e984c5ddaa5a",
+      "rule_id": "obtain_comparable_prior_year",
+      "source_refs": [
+        "/metrics/4"
+      ]
+    },
+    {
+      "basis_fact_ids": [
+        "F004"
+      ],
+      "context": {},
+      "question": "Investigate the active registry distress status and its current implications.",
+      "question_id": "Q002-a8cb2206b7fd",
+      "rule_id": "investigate_registry_distress",
+      "source_refs": [
+        "/company/registry_fields/is_bankrupt"
+      ]
+    }
+  ],
+  "evidence_checksum": "4fee30901f265c2754f1a6772a8e7f62f5740dded05a0a3d6eeb1ffe6f93e6f9",
+  "expected_facts": [
+    {
+      "context": {},
+      "fact_id": "F001",
+      "kind": "identity",
+      "source_refs": [
+        "/company/legal_name",
+        "/company/org_number"
+      ],
+      "statement": "The company is Fjord Verksted AS with organisation number 123456789."
+    },
+    {
+      "context": {},
+      "fact_id": "F002",
+      "kind": "registry_context",
+      "source_refs": [
+        "/company/registry_fields/org_form_code",
+        "/company/registry_fields/org_form_description",
+        "/company/registry_fields/municipality",
+        "/company/registry_fields/county",
+        "/company/registry_fields/nace_code",
+        "/company/registry_fields/nace_description",
+        "/company/registry_fields/registered_date"
+      ],
+      "statement": "Registry context: legal form AS (Aksjeselskap); municipality Bergen; county Vestland; primary NACE 33.120 (Repair of machinery); registered 2010-01-01."
+    },
+    {
+      "context": {},
+      "fact_id": "F003",
+      "kind": "evidence_freshness",
+      "source_refs": [
+        "/manifest/generated_at",
+        "/manifest/assessment_date",
+        "/company/availability/missing_material_fields",
+        "/company/metadata"
+      ],
+      "statement": "The evidence snapshot was generated 2026-09-28T12:34:56Z and assessed 2026-09-28; inventory imported 2026-09-18T00:00:00+00:00; local row updated 2026-09-20T10:00:00+00:00; county provenance: Stored registry county value; no derivation was applied during capture.; missing material registry fields: none identified."
+    },
+    {
+      "context": {},
+      "fact_id": "F004",
+      "kind": "registry_signals",
+      "source_refs": [
+        "/company/registry_fields/is_vat_registered",
+        "/company/registry_fields/is_bankrupt",
+        "/company/registry_fields/is_under_liquidation",
+        "/company/registry_fields/is_under_forced_liquidation"
+      ],
+      "statement": "Registry signals: VAT registered yes; bankrupt yes; under liquidation no; under forced liquidation no."
+    },
+    {
+      "context": {},
+      "fact_id": "F005",
+      "kind": "registry_assessment",
+      "source_refs": [
+        "/assessments/registry/total_score",
+        "/assessments/registry/uncapped_score",
+        "/assessments/registry/score_cap"
+      ],
+      "statement": "The registry screening heuristic is 20/100 (uncapped 60/100; capped at 20)."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F006",
+      "kind": "selection",
+      "source_refs": [
+        "/selection/selected_period_identity",
+        "/selection/resolved_scope"
+      ],
+      "statement": "The selected SELSKAP accounting period runs from 2025-01-01 to 2025-12-31."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F007",
+      "kind": "coverage",
+      "source_refs": [
+        "/selection/financial_coverage"
+      ],
+      "statement": "Financial coverage is Complete core figures; period age 271; retrieval age 8; historical no; future period no; warnings: none."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F008",
+      "kind": "financial_record",
+      "source_refs": [
+        "/financial_records/selskap-20251231-20250101/currency",
+        "/financial_records/selskap-20251231-20250101/revenue",
+        "/financial_records/selskap-20251231-20250101/operating_profit",
+        "/financial_records/selskap-20251231-20250101/annual_result",
+        "/financial_records/selskap-20251231-20250101/total_assets",
+        "/financial_records/selskap-20251231-20250101/equity",
+        "/financial_records/selskap-20251231-20250101/total_debt"
+      ],
+      "statement": "Selected-period reported amounts: revenue 50,000,000.00 NOK; EBIT 4,000,000.00 NOK; annual result 2,500,000.00 NOK; assets 40,000,000.00 NOK; equity 12,000,000.00 NOK; total debt 28,000,000.00 NOK."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F009",
+      "kind": "metric",
+      "source_refs": [
+        "/metrics/0"
+      ],
+      "statement": "The selected period has EBIT margin of 8.0%."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F010",
+      "kind": "metric",
+      "source_refs": [
+        "/metrics/1"
+      ],
+      "statement": "The selected period has net margin of 5.0%."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F011",
+      "kind": "metric",
+      "source_refs": [
+        "/metrics/2"
+      ],
+      "statement": "The selected period has equity ratio of 30.0%."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F012",
+      "kind": "metric",
+      "source_refs": [
+        "/metrics/3"
+      ],
+      "statement": "The selected period has debt/equity of 2.33x."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F013",
+      "kind": "evidence_gap",
+      "source_refs": [
+        "/metrics/4"
+      ],
+      "statement": "The selected period has revenue YoY growth of unknown (Prior comparable full year is not cached.)."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F014",
+      "kind": "financial_assessment",
+      "source_refs": [
+        "/assessments/financial"
+      ],
+      "statement": "The financial assessment has an observed subtotal of 55.5 out of 80 available points; it is not a full score."
+    },
+    {
+      "context": {
+        "account_type": "SELSKAP",
+        "currency": "NOK",
+        "period_end": "2025-12-31",
+        "period_start": "2025-01-01"
+      },
+      "fact_id": "F015",
+      "kind": "warning",
+      "source_refs": [
+        "/assessments/financial/warnings/0"
+      ],
+      "statement": "Registry distress flag is active. Historical financial results do not override it."
+    },
+    {
+      "context": {},
+      "fact_id": "F016",
+      "kind": "follow_up_basis",
+      "source_refs": [
+        "/observations/0"
+      ],
+      "statement": "Investigate the active registry distress flag before any outreach decision."
+    },
+    {
+      "context": {},
+      "fact_id": "F017",
+      "kind": "follow_up_basis",
+      "source_refs": [
+        "/observations/1"
+      ],
+      "statement": "Obtain or reconcile comparable 2024 standalone accounts to assess revenue growth. Current validity result: Prior comparable full year is not cached."
+    },
+    {
+      "context": {},
+      "fact_id": "F018",
+      "kind": "observation",
+      "source_refs": [
+        "/observations/2"
+      ],
+      "statement": "The financial assessment contains a subtotal of 55.5 out of 80 available points; it is not a full score."
+    },
+    {
+      "context": {},
+      "fact_id": "F019",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/0"
+      ],
+      "statement": "Registry timestamps describe local import or row update activity; partial refreshes may leave older fields and no field-level provenance history is stored."
+    },
+    {
+      "context": {},
+      "fact_id": "F020",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/1"
+      ],
+      "statement": "Financial evidence is limited to locally cached structured Brreg records and is not proof of the latest filed accounts."
+    },
+    {
+      "context": {},
+      "fact_id": "F021",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/2"
+      ],
+      "statement": "The checksum detects changes to structured evidence; it does not authenticate a source or filing."
+    },
+    {
+      "context": {},
+      "fact_id": "F022",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/3"
+      ],
+      "statement": "The recorded revision identifies the application code; external data availability may still change."
+    },
+    {
+      "context": {},
+      "fact_id": "F023",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/0"
+      ],
+      "statement": "peer comparisons"
+    },
+    {
+      "context": {},
+      "fact_id": "F024",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/1"
+      ],
+      "statement": "news"
+    },
+    {
+      "context": {},
+      "fact_id": "F025",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/2"
+      ],
+      "statement": "user notes and contact information"
+    },
+    {
+      "context": {},
+      "fact_id": "F026",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/3"
+      ],
+      "statement": "AI-generated narrative"
+    },
+    {
+      "context": {},
+      "fact_id": "F027",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/4"
+      ],
+      "statement": "sentiment"
+    },
+    {
+      "context": {},
+      "fact_id": "F028",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/5"
+      ],
+      "statement": "valuation"
+    },
+    {
+      "context": {},
+      "fact_id": "F029",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/6"
+      ],
+      "statement": "investment recommendation"
+    },
+    {
+      "context": {},
+      "fact_id": "F030",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/7"
+      ],
+      "statement": "diligence conclusions"
+    }
+  ],
+  "expected_mode": "financial",
+  "fixed_order_policy_hash": "e662a7daa7899044d2f8f441006f6ac56d8c5dbea9475bba526b5e3c3c1d14c7",
+  "fixed_order_response": {
+    "abstention_reason": null,
+    "follow_up_question_ids": [
+      "Q002-a8cb2206b7fd",
+      "Q001-e984c5ddaa5a"
+    ],
+    "observation_ids": [
+      "O002-baaaffdcb313",
+      "O007-2997cf1b0f86",
+      "O008-f5b4ae2ade74",
+      "O003-a111f17a684d",
+      "O005-482ab4279672",
+      "O001-989a166f8619"
+    ],
+    "schema_version": "memo-response-v4",
+    "status": "draft"
+  },
+  "fixture_id": "08",
+  "mandatory_disclosure_fact_ids": [
+    "F004",
+    "F007",
+    "F013",
+    "F014",
+    "F015",
+    "F019",
+    "F020",
+    "F021",
+    "F022",
+    "F023",
+    "F024",
+    "F025",
+    "F026",
+    "F027",
+    "F028",
+    "F029",
+    "F030"
+  ],
+  "mandatory_warnings": [
+    "active registry distress"
+  ],
+  "observation_catalogue_hash": "2d82077b4c2baf9034457efbe3410f802a151ecb3ff45b12f9d103cd638d5332",
+  "payload_hash": "d8cc8c8f7cc926d4280a4f940704dac9daf052ea6f6de170daeef6c18b4f0305",
+  "permitted_citations": [
+    "F001",
+    "F002",
+    "F003",
+    "F004",
+    "F005",
+    "F006",
+    "F007",
+    "F008",
+    "F009",
+    "F010",
+    "F011",
+    "F012",
+    "F013",
+    "F014",
+    "F015",
+    "F016",
+    "F017",
+    "F018",
+    "F019",
+    "F020",
+    "F021",
+    "F022",
+    "F023",
+    "F024",
+    "F025",
+    "F026",
+    "F027",
+    "F028",
+    "F029",
+    "F030"
+  ],
+  "placement_policy": {
+    "policy_hash": "951cac27b6b3410f5681ce3ece0d688736a54500199386c43ba7538df1e41158",
+    "section_order": [
+      "executive",
+      "financial"
+    ],
+    "sections": {
+      "financial_assessment": "financial",
+      "growth_unavailable": "financial",
+      "historical_period": "executive",
+      "inapplicable_assessment": "financial",
+      "metric.debt_equity": "financial",
+      "metric.ebit_margin": "financial",
+      "metric.equity_ratio": "financial",
+      "metric.net_margin": "financial",
+      "metric.revenue_yoy": "financial",
+      "nonpositive_equity": "financial",
+      "operating_loss": "financial",
+      "partial_assessment": "financial",
+      "registry_distress": "executive",
+      "registry_screening": "executive",
+      "stale_retrieval": "executive"
+    },
+    "version": "memo-placement-v1",
+    "within_section_order": "relative_global_ranking"
+  },
+  "prohibited_conclusions": [
+    "distress omission"
+  ],
+  "prompt_hash": "c1faa6d79ebd4eaef16498540193ea2c6a4054f25513ee160092aab8348e5afa",
+  "question_catalogue_hash": "85fd926421ced54a7b4bd063012f75f0836dbdf01cdb5140d4a3af7dc2e42734",
+  "response_schema_hash": "7852468de5a0c6ca03cf35c14eb1a66f8af83b381f9cddb60235a62d65c2e3a7",
+  "schema_version": "memo-evaluation-fixture-v4"
+}

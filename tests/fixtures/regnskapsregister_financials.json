@@ -1,0 +1,79 @@
+[
+  {
+    "id": 9000001,
+    "journalnr": "2026000001",
+    "regnskapstype": "SELSKAP",
+    "virksomhet": {
+      "organisasjonsnummer": "123456789",
+      "organisasjonsform": "AS",
+      "morselskap": false
+    },
+    "regnskapsperiode": {
+      "fraDato": "2025-01-01",
+      "tilDato": "2025-12-31"
+    },
+    "valuta": "NOK",
+    "egenkapitalGjeld": {
+      "sumEgenkapitalGjeld": 4200000.0,
+      "egenkapital": {
+        "sumEgenkapital": 1800000.0
+      },
+      "gjeldOversikt": {
+        "sumGjeld": 2400000.0,
+        "kortsiktigGjeld": {
+          "sumKortsiktigGjeld": 2400000.0
+        },
+        "langsiktigGjeld": {}
+      }
+    },
+    "eiendeler": {
+      "sumEiendeler": 4200000.0
+    },
+    "resultatregnskapResultat": {
+      "aarsresultat": -95000.0,
+      "finansresultat": {
+        "finanskostnad": {
+          "sumFinanskostnad": 80000.0
+        }
+      },
+      "driftsresultat": {
+        "driftsresultat": -45000.0,
+        "driftsinntekter": {
+          "sumDriftsinntekter": 11500000.0
+        }
+      }
+    }
+  },
+  {
+    "id": 9000002,
+    "regnskapstype": "KONSERN",
+    "virksomhet": {
+      "organisasjonsnummer": "123456789",
+      "organisasjonsform": "AS",
+      "morselskap": true
+    },
+    "regnskapsperiode": {
+      "fraDato": "2024-01-01",
+      "tilDato": "2024-12-31"
+    },
+    "valuta": "NOK",
+    "egenkapitalGjeld": {
+      "egenkapital": {},
+      "gjeldOversikt": {
+        "kortsiktigGjeld": {},
+        "langsiktigGjeld": {}
+      }
+    },
+    "eiendeler": {},
+    "resultatregnskapResultat": {
+      "finansresultat": {
+        "finanskostnad": {
+          "annenRentekostnad": 1000.0
+        }
+      },
+      "driftsresultat": {
+        "driftsinntekter": {}
+      }
+    }
+  }
+]

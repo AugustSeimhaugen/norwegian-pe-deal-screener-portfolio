@@ -1,0 +1,31 @@
+{
+  "organisasjonsnummer": "123456789",
+  "navn": "ALPHA EKSEMPEL HOLDING AS",
+  "organisasjonsform": {
+    "kode": "AS",
+    "beskrivelse": "Aksjeselskap"
+  },
+  "registrertIMvaregisteret": false,
+  "naeringskode1": {
+    "kode": "62.010",
+    "beskrivelse": "Programmeringstjenester"
+  },
+  "harRegistrertAntallAnsatte": true,
+  "registreringsdatoEnhetsregisteret": "2018-05-12",
+  "konkurs": false,
+  "underAvvikling": false,
+  "underTvangsavviklingEllerTvangsopplosning": false,
+  "hjemmeside": "https://alpha.example.no",
+  "forretningsadresse": {
+    "land": "Norge",
+    "landkode": "NO",
+    "postnummer": "4306",
+    "poststed": "SANDNES",
+    "adresse": [
+      "Langgata 1"
+    ],
+    "kommune": "SANDNES",
+    "kommunenummer": "1108"
+  },
+  "postadresse": null
+}

@@ -1,0 +1,157 @@
+{
+  "attempts": [
+    {
+      "fixture_id": "02",
+      "latency_ms": 11454,
+      "model": {
+        "requested": "gpt-6-luna",
+        "returned": "gpt-6-luna"
+      },
+      "outcome": "validation_failure",
+      "payload_hash": "da22393d6294cb1d9cf84637e988cb92dbd29fa3021f91f3cfd321b82b733b20",
+      "preflight_input_tokens": 8076,
+      "preflight_max_cost_usd": 0.002808,
+      "rejected_selected_ids": {
+        "executive_observation_ids": [
+          "O001-caeee1bd7aa1",
+          "O006-80db1290f8a4",
+          "O002-ae633f71c217"
+        ],
+        "financial_observation_ids": [
+          "O006-80db1290f8a4",
+          "O002-ae633f71c217",
+          "O003-6c2d799e52ac"
+        ],
+        "follow_up_question_ids": [
+          "Q001-6400cb4497b4"
+        ]
+      },
+      "request_id": "resp_04a212e7f8c67944016ac273f7ab1487d1b3f849a4ae8861af",
+      "response_schema_hash": "9850f2a175aa9ac1ca9817d83f0f6150488c654455cfa78384aafc3099f92f9f",
+      "sanitized_diagnostics": {
+        "error_code": null,
+        "rejected_response_summary": {
+          "abstention_reason": null,
+          "additional_property_count": 0,
+          "executive_observation_ids": {
+            "count": 3,
+            "safe_ids": [
+              "O001-caeee1bd7aa1",
+              "O006-80db1290f8a4",
+              "O002-ae633f71c217"
+            ],
+            "type": "array"
+          },
+          "financial_observation_ids": {
+            "count": 3,
+            "safe_ids": [
+              "O006-80db1290f8a4",
+              "O002-ae633f71c217",
+              "O003-6c2d799e52ac"
+            ],
+            "type": "array"
+          },
+          "follow_up_question_ids": {
+            "count": 1,
+            "safe_ids": [
+              "Q001-6400cb4497b4"
+            ],
+            "type": "array"
+          },
+          "known_keys_present": [
+            "abstention_reason",
+            "executive_observation_ids",
+            "financial_observation_ids",
+            "follow_up_question_ids",
+            "schema_version",
+            "status"
+          ],
+          "schema_version": "memo-response-v3",
+          "status": "draft",
+          "top_level_type": "object"
+        },
+        "validation_failure": {
+          "code": "observation_ids_cannot_appear_in_both_memo_sections",
+          "reason": "Observation IDs cannot appear in both memo sections."
+        }
+      },
+      "selected_ids": null,
+      "started_at": "2026-10-04T15:42:43.183600Z",
+      "usage": {
+        "available": true,
+        "cached_input_tokens": 0,
+        "estimated_charge_usd": 0.000715,
+        "input_tokens": 4093,
+        "output_tokens": 612,
+        "reasoning_tokens": 486
+      },
+      "validation_result": {
+        "structurally_valid": false
+      }
+    }
+  ],
+  "budget_cap_usd": 3.0,
+  "candidate": {
+    "pricing": {
+      "checked_on": "2026-10-04",
+      "currency": "USD",
+      "input_usd_per_million": 0.1,
+      "model": "gpt-6-luna",
+      "output_usd_per_million": 0.5,
+      "version": "openai-standard-2026-10-04"
+    },
+    "provider": "openai",
+    "requested_model": "gpt-6-luna",
+    "settings": {
+      "language": "en",
+      "max_output_tokens": 4000,
+      "model": "gpt-6-luna",
+      "timeout_seconds": 90
+    }
+  },
+  "completed_at": "2026-10-04T15:42:54.645401Z",
+  "configuration_versions": {
+    "categorical_implications": "memo-categorical-implications-v1",
+    "envelope": "sourcing-memo-v3",
+    "fixed_order": "memo-fixed-order-v1",
+    "observations": "memo-observations-v1",
+    "projection": "memo-projection-v3",
+    "prompt": "memo-prompt-v3",
+    "questions": "memo-questions-v1",
+    "renderer": "memo-html-v3",
+    "response_schema": "memo-response-v3",
+    "validator": "memo-validator-v3"
+  },
+  "contract": "final-id-only",
+  "fixture_ids": [
+    "02",
+    "03",
+    "04",
+    "05",
+    "07",
+    "08",
+    "09",
+    "11",
+    "12",
+    "14"
+  ],
+  "manifest_sha256": "d600ee522d247e7e14856bb7af590c0da212c90c2e69db15a87d3dfc1702b094",
+  "prior_historical_estimated_spend_usd": 0.008386,
+  "schema_version": "memo-evaluation-record-v3",
+  "split": "development",
+  "started_at": "2026-10-04T15:42:41.763600Z",
+  "status": "stopped_failure",
+  "stop_reason": "Fixture 02 outcome: validation_failure",
+  "summary": {
+    "abstained": 0,
+    "attempted": 1,
+    "cached_input_tokens": 0,
+    "estimated_cost_usd": 0.000715,
+    "failed": 1,
+    "input_tokens": 4093,
+    "output_tokens": 612,
+    "preflight_max_cost_usd": 0.002808,
+    "reasoning_tokens": 486,
+    "succeeded": 0
+  }
+}

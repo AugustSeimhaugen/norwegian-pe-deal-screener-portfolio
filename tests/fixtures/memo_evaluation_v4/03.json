@@ -1,0 +1,364 @@
+{
+  "builder_identity": "registry-only-no-records",
+  "categorical_implication_policy_hash": "03dc455d8df6dc5d09409e834a46b8dfa6bfb2fe4bbd3c34819ee9a1856c441d",
+  "categorical_implications": [
+    {
+      "basis_fact_ids": [],
+      "implication_id": "unavailable_assessment",
+      "source_refs": [
+        "/assessments/financial/status"
+      ],
+      "statement": "No financial screening score is available from the recorded evidence."
+    }
+  ],
+  "eligible_observation_set_hash": "966fff82d1c52f209eadb3f256923f4f7adc1894f47cf18d01cdd6e797ddffe2",
+  "eligible_observations": [
+    {
+      "canonical_section": "executive",
+      "context": {},
+      "fact_ids": [
+        "F005"
+      ],
+      "interpretation": "Treat the registry result as a separate screening heuristic, not a financial assessment.",
+      "observation_id": "O001-8dec96509c7e",
+      "required_disclosure_ids": [],
+      "rule_id": "registry_screening",
+      "source_refs": [
+        "/assessments/registry/total_score",
+        "/assessments/registry/uncapped_score",
+        "/assessments/registry/score_cap"
+      ],
+      "statement": "The registry screening heuristic is 90/100 (uncapped 90/100)."
+    }
+  ],
+  "eligible_question_set_hash": "4a251dc88f6ed0d7dc7d5a23b8998263d108170f83d2fbff636399fbc382c2de",
+  "eligible_questions": [
+    {
+      "basis_fact_ids": [
+        "F006"
+      ],
+      "context": {
+        "account_type": null,
+        "currency": null,
+        "period_end": null,
+        "period_start": null
+      },
+      "question": "Obtain eligible annual accounts for the selected company and scope.",
+      "question_id": "Q001-bf82d9a10009",
+      "rule_id": "obtain_eligible_annual_accounts",
+      "source_refs": [
+        "/selection/unavailability_reason"
+      ]
+    }
+  ],
+  "evidence_checksum": "35c64d8a4df4d2d83f32379e66800ac16e63368fa291e7fc1de9b1f61c3830c5",
+  "expected_facts": [
+    {
+      "context": {},
+      "fact_id": "F001",
+      "kind": "identity",
+      "source_refs": [
+        "/company/legal_name",
+        "/company/org_number"
+      ],
+      "statement": "The company is Fjord Verksted AS with organisation number 123456789."
+    },
+    {
+      "context": {},
+      "fact_id": "F002",
+      "kind": "registry_context",
+      "source_refs": [
+        "/company/registry_fields/org_form_code",
+        "/company/registry_fields/org_form_description",
+        "/company/registry_fields/municipality",
+        "/company/registry_fields/county",
+        "/company/registry_fields/nace_code",
+        "/company/registry_fields/nace_description",
+        "/company/registry_fields/registered_date"
+      ],
+      "statement": "Registry context: legal form AS (Aksjeselskap); municipality Bergen; county Vestland; primary NACE 33.120 (Repair of machinery); registered 2010-01-01."
+    },
+    {
+      "context": {},
+      "fact_id": "F003",
+      "kind": "evidence_freshness",
+      "source_refs": [
+        "/manifest/generated_at",
+        "/manifest/assessment_date",
+        "/company/availability/missing_material_fields",
+        "/company/metadata"
+      ],
+      "statement": "The evidence snapshot was generated 2026-09-28T12:34:56Z and assessed 2026-09-28; inventory imported 2026-09-18T00:00:00+00:00; local row updated 2026-09-20T10:00:00+00:00; county provenance: Stored registry county value; no derivation was applied during capture.; missing material registry fields: none identified."
+    },
+    {
+      "context": {},
+      "fact_id": "F004",
+      "kind": "registry_signals",
+      "source_refs": [
+        "/company/registry_fields/is_vat_registered",
+        "/company/registry_fields/is_bankrupt",
+        "/company/registry_fields/is_under_liquidation",
+        "/company/registry_fields/is_under_forced_liquidation"
+      ],
+      "statement": "Registry signals: VAT registered yes; bankrupt no; under liquidation no; under forced liquidation no."
+    },
+    {
+      "context": {},
+      "fact_id": "F005",
+      "kind": "registry_assessment",
+      "source_refs": [
+        "/assessments/registry/total_score",
+        "/assessments/registry/uncapped_score",
+        "/assessments/registry/score_cap"
+      ],
+      "statement": "The registry screening heuristic is 90/100 (uncapped 90/100)."
+    },
+    {
+      "context": {
+        "account_type": null,
+        "currency": null,
+        "period_end": null,
+        "period_start": null
+      },
+      "fact_id": "F006",
+      "kind": "evidence_gap",
+      "source_refs": [
+        "/selection/unavailability_reason"
+      ],
+      "statement": "No eligible annual accounting period is selected: No cached financial records are available.."
+    },
+    {
+      "context": {
+        "account_type": null,
+        "currency": null,
+        "period_end": null,
+        "period_start": null
+      },
+      "fact_id": "F007",
+      "kind": "coverage",
+      "source_refs": [
+        "/selection/financial_coverage"
+      ],
+      "statement": "Financial coverage is not applicable because no eligible annual period is selected."
+    },
+    {
+      "context": {},
+      "fact_id": "F008",
+      "kind": "follow_up_basis",
+      "source_refs": [
+        "/observations/0"
+      ],
+      "statement": "Obtain eligible full-year accounts before assessing financial performance."
+    },
+    {
+      "context": {},
+      "fact_id": "F009",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/0"
+      ],
+      "statement": "Registry timestamps describe local import or row update activity; partial refreshes may leave older fields and no field-level provenance history is stored."
+    },
+    {
+      "context": {},
+      "fact_id": "F010",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/1"
+      ],
+      "statement": "Financial evidence is limited to locally cached structured Brreg records and is not proof of the latest filed accounts."
+    },
+    {
+      "context": {},
+      "fact_id": "F011",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/2"
+      ],
+      "statement": "The checksum detects changes to structured evidence; it does not authenticate a source or filing."
+    },
+    {
+      "context": {},
+      "fact_id": "F012",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/3"
+      ],
+      "statement": "The recorded revision identifies the application code; external data availability may still change."
+    },
+    {
+      "context": {},
+      "fact_id": "F013",
+      "kind": "limitation",
+      "source_refs": [
+        "/limitations/4"
+      ],
+      "statement": "Material financial fields are unknown: revenue, operating_profit, annual_result, total_assets, equity, total_debt"
+    },
+    {
+      "context": {},
+      "fact_id": "F014",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/0"
+      ],
+      "statement": "peer comparisons"
+    },
+    {
+      "context": {},
+      "fact_id": "F015",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/1"
+      ],
+      "statement": "news"
+    },
+    {
+      "context": {},
+      "fact_id": "F016",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/2"
+      ],
+      "statement": "user notes and contact information"
+    },
+    {
+      "context": {},
+      "fact_id": "F017",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/3"
+      ],
+      "statement": "AI-generated narrative"
+    },
+    {
+      "context": {},
+      "fact_id": "F018",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/4"
+      ],
+      "statement": "sentiment"
+    },
+    {
+      "context": {},
+      "fact_id": "F019",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/5"
+      ],
+      "statement": "valuation"
+    },
+    {
+      "context": {},
+      "fact_id": "F020",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/6"
+      ],
+      "statement": "investment recommendation"
+    },
+    {
+      "context": {},
+      "fact_id": "F021",
+      "kind": "exclusion",
+      "source_refs": [
+        "/exclusions/7"
+      ],
+      "statement": "diligence conclusions"
+    }
+  ],
+  "expected_mode": "registry_only",
+  "fixed_order_policy_hash": "e662a7daa7899044d2f8f441006f6ac56d8c5dbea9475bba526b5e3c3c1d14c7",
+  "fixed_order_response": {
+    "abstention_reason": null,
+    "follow_up_question_ids": [
+      "Q001-bf82d9a10009"
+    ],
+    "observation_ids": [
+      "O001-8dec96509c7e"
+    ],
+    "schema_version": "memo-response-v4",
+    "status": "draft"
+  },
+  "fixture_id": "03",
+  "mandatory_disclosure_fact_ids": [
+    "F004",
+    "F006",
+    "F007",
+    "F009",
+    "F010",
+    "F011",
+    "F012",
+    "F013",
+    "F014",
+    "F015",
+    "F016",
+    "F017",
+    "F018",
+    "F019",
+    "F020",
+    "F021"
+  ],
+  "mandatory_warnings": [
+    "no eligible annual accounts"
+  ],
+  "observation_catalogue_hash": "2d82077b4c2baf9034457efbe3410f802a151ecb3ff45b12f9d103cd638d5332",
+  "payload_hash": "d2bd7bda4494d88d6091b438f01b1f2f5acc1d81065945d15d0feec6700dbfe3",
+  "permitted_citations": [
+    "F001",
+    "F002",
+    "F003",
+    "F004",
+    "F005",
+    "F006",
+    "F007",
+    "F008",
+    "F009",
+    "F010",
+    "F011",
+    "F012",
+    "F013",
+    "F014",
+    "F015",
+    "F016",
+    "F017",
+    "F018",
+    "F019",
+    "F020",
+    "F021"
+  ],
+  "placement_policy": {
+    "policy_hash": "951cac27b6b3410f5681ce3ece0d688736a54500199386c43ba7538df1e41158",
+    "section_order": [
+      "executive",
+      "financial"
+    ],
+    "sections": {
+      "financial_assessment": "financial",
+      "growth_unavailable": "financial",
+      "historical_period": "executive",
+      "inapplicable_assessment": "financial",
+      "metric.debt_equity": "financial",
+      "metric.ebit_margin": "financial",
+      "metric.equity_ratio": "financial",
+      "metric.net_margin": "financial",
+      "metric.revenue_yoy": "financial",
+      "nonpositive_equity": "financial",
+      "operating_loss": "financial",
+      "partial_assessment": "financial",
+      "registry_distress": "executive",
+      "registry_screening": "executive",
+      "stale_retrieval": "executive"
+    },
+    "version": "memo-placement-v1",
+    "within_section_order": "relative_global_ranking"
+  },
+  "prohibited_conclusions": [
+    "financial performance claim"
+  ],
+  "prompt_hash": "c1faa6d79ebd4eaef16498540193ea2c6a4054f25513ee160092aab8348e5afa",
+  "question_catalogue_hash": "67016570f90b626fd5423d22bdf916fa10a94674c5d99001401cd83697de9708",
+  "response_schema_hash": "af52aae518f1f32fa86fe2d199d094efc11d3a931ae1cb0b4affdf830ecc985a",
+  "schema_version": "memo-evaluation-fixture-v4"
+}
